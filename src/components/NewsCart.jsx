@@ -1,4 +1,5 @@
 import { FaEye, FaStar, FaRegBookmark, FaShareAlt } from "react-icons/fa";
+import { Link } from "react-router";
 
 const NewsCart = ({ news }) => {
   const {
@@ -67,12 +68,12 @@ const NewsCart = ({ news }) => {
         </p>
 
         {/* Read More Button (orange) */}
-        <a
+        <Link to={`/news-details/${id}`}
           href={`/news/${id}`}
           className="text-orange-500 font-semibold mt-3 hover:underline inline-block"
         >
           Read More →
-        </a>
+        </Link>
 
         {/* --- Footer --- */}
         <div className="flex items-center justify-between mt-4 border-t border-gray-300 pt-3 text-sm text-gray-600">
