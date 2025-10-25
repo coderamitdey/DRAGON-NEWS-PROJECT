@@ -4,12 +4,11 @@ import Header from "../components/Header";
 import LatestNews from "../components/LatestNews";
 import NavBar from "../components/NavBar";
 import LeftAside from "../components/Homelayout/LeftAside";
-import RightAside from "../components/Homelayout/RightAside";
 import Loading from "../Pages/Loading";
+import RIghtAside from "../components/Homelayout/RIghtAside";
 
 const HomeLayout = () => {
-
-  const {state } = useNavigation();
+  const { state } = useNavigation();
   return (
     <div>
       <header>
@@ -27,10 +26,10 @@ const HomeLayout = () => {
           <LeftAside></LeftAside>
         </aside>
         <section className="main col-span-6">
-        {state == "loading"? <Loading></Loading> : <Outlet></Outlet>}  
+          {state == "loading" ? <Loading></Loading> : <Outlet></Outlet>}
         </section>
         <aside className="col-span-3 sticky top-0 h-fit">
-          <RightAside></RightAside>
+          <RIghtAside></RIghtAside>
         </aside>
       </main>
     </div>

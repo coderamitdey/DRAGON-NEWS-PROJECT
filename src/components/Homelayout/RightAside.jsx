@@ -3,7 +3,7 @@ import SocialLogin from './SocialLogin';
 import FindUs from './FindUs';
 import Qzone from './Qzone';
 
-const RightAside = () => {
+const RIghtAside = () => {
     return (
         <div>
             <SocialLogin></SocialLogin>
@@ -13,4 +13,4 @@ const RightAside = () => {
     );
 };
 
-export default RightAside;
+export default RIghtAside;
