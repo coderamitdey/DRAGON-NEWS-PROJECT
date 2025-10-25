@@ -4,7 +4,7 @@ import Header from "../components/Header";
 import LatestNews from "../components/LatestNews";
 import NavBar from "../components/NavBar";
 import LeftAside from "../components/Homelayout/LeftAside";
-import RightAside from "../components/Homelayout/RIghtAside";
+import RightAside from "../components/Homelayout/RightAside";
 import Loading from "../Pages/Loading";
 
 const HomeLayout = () => {
