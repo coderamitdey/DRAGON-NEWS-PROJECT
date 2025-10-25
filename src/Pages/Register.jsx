@@ -1,28 +1,46 @@
-import React, { use } from "react";
-import { Link } from "react-router";
+import React, { use, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 
 const Register = () => {
+  const [nameError, setNameError] = useState("");
+  const { createUser, setUser, updateUser } = use(AuthContext);
 
-  const {createUser, setUser} = use(AuthContext);
+  const navigate = useNavigate();
+
+  AuthContext;
   const handleRegister = (e) => {
     e.preventDefault();
-    console.log(e.target);
+    // console.log(e.target);
     const form = e.target;
     const name = form.name.value;
+    if (name.length < 5) {
+      setNameError("Name should be more than 5 character");
+      return;
+    } else {
+      setNameError("");
+    }
     const photo = form.photo.value;
     const email = form.email.value;
     const password = form.password.value;
-    console.log({name, photo, email, password});
+    // console.log({ name, photo, email, password });
     createUser(email, password)
-    .then((result) =>{
-            const user = result.user;
-            // console.log(user);
+      .then((result) => {
+        const user = result.user;
+        // console.log(user);
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoURL: photo });
+            navigate("/");
+          })
+          .catch((error) => {
+            console.log(error);
             setUser(user);
-    })
-    .catch(error=>{
-      console.log(error.message);
-    })
+          });
+      })
+      .catch((error) => {
+        console.log(error.message);
+      });
   };
   return (
     <div className="flex justify-center min-h-screen items-center">
@@ -32,9 +50,7 @@ const Register = () => {
             Register your account
           </h2>
           <fieldset className="fieldset">
-            <label className="label">
-              Your Name
-            </label>
+            <label className="label">Your Name</label>
             <input
               type="text"
               name="name"
@@ -42,10 +58,9 @@ const Register = () => {
               placeholder="Enter your name"
               required
             />
+            {nameError && <p className="text-red-500">{nameError}</p>}
 
-            <label className="label">
-              Photo URL
-            </label>
+            <label className="label">Photo URL</label>
             <input
               type="text"
               name="photo"
@@ -54,9 +69,7 @@ const Register = () => {
               required
             />
 
-            <label className="label">
-              Email
-            </label>
+            <label className="label">Email</label>
             <input
               type="email"
               name="email"
@@ -65,9 +78,7 @@ const Register = () => {
               required
             />
 
-            <label className="label">
-              Password
-            </label>
+            <label className="label">Password</label>
             <input
               type="password"
               name="password"

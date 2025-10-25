@@ -24,6 +24,7 @@ const NavBar = () => {
         <NavLink to="/career">Career</NavLink>
       </div>
       <div className="login-btn flex gap-2">
+        <img className="w-12 rounded-full" src={`${user ? user.photoURL : userIcon}`} alt="" />
         <img src={userIcon} alt="" />
         {user ? (
           <button onClick={handleLogOut} className="btn btn-primary px-10">
